@@ -1,5 +1,20 @@
 
 FROM ghcr.io/dalibo/buildpack-rust:trixie
 
+# PGRX needs to build its release binaries against the
+# PGDG versions of PostgreSQL 
+RUN set -ex; \
+    apt-get update -y; \
+    apt-get install -y --no-install-recommends \
+        postgresql-server-dev-15 \
+        postgresql-server-dev-16 \
+        postgresql-server-dev-17 \
+        postgresql-server-dev-18 \
+        postgresql-server-dev-19 \
+    ; \
+    apt-get clean; \
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*; \
+    :
+
 RUN cargo pgrx init
 
