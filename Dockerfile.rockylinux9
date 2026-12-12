@@ -1,0 +1,27 @@
+
+FROM ghcr.io/dalibo/buildpack-rust:rockylinux9
+
+# PGRX needs to build its release binaries against the
+# PGDG versions of PostgreSQL 
+RUN dnf install -y \
+      postgresql15-devel \
+      postgresql16-devel \
+      postgresql17-devel \
+      postgresql18-devel \
+      postgresql19-devel \
+  && dnf clean all \
+  && rm -rf /var/cache/yum
+
+
+RUN useradd --create-home --shell /bin/bash postgres
+
+USER postgres
+
+# Set environment variables for Rust
+ENV USER=postgres
+ENV CARGO_HOME=~postgres/.cargo
+ENV RUSTUP_HOME=/usr/local/rustup
+ENV PATH=/usr/local/cargo/bin:$PATH
+
+RUN cargo pgrx init
+

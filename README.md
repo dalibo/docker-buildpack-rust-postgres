@@ -7,5 +7,6 @@ Postgres versions installed
 
 ## Tags
 
-- `rockylinux8`
+- `rockylinux8` (DEPRECATED)
+- `rockylinux9`
 - `trixie`
