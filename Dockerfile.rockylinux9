@@ -4,6 +4,7 @@ FROM ghcr.io/dalibo/buildpack-rust:rockylinux9
 # PGRX needs to build its release binaries against the
 # PGDG versions of PostgreSQL 
 RUN dnf install -y \
+      perl-FindBin \
       postgresql15-devel \
       postgresql16-devel \
       postgresql17-devel \
